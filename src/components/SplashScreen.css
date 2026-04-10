@@ -1,0 +1,30 @@
+.splash-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the background covers the entire area */
+}
+
+.banner {
+    position: absolute;
+    top: 0; /* Move to the very top */
+    left: 50%;
+    transform: translateX(-50%); /* Center the banner */
+    z-index: 1; /* Ensure the banner is above the background */
+    width: 33%; /* Reduce to 1/3 of the viewport width */
+    height: auto; /* Maintain aspect ratio */
+}
+
+/* Stormy filter for pirate theme */
+.banner.stormy {
+    filter: brightness(85%) contrast(110%) saturate(90%);
+} 

@@ -1,0 +1,242 @@
+/* Progress Tracker Styles */
+.progress-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.1) 75%, transparent 75%, transparent);
+    background-size: 20px 20px;
+    animation: progressStripes 1s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes progressStripes {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 0; }
+}
+
+.progress-section {
+    margin-bottom: 15px;
+}
+
+.progress-section:last-of-type {
+    margin-bottom: 10px;
+}
+
+.progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.progress-icon {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.progress-text {
+    flex: 1;
+    font-size: 14px;
+}
+
+.progress-percentage {
+    font-size: 14px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 12px;
+    min-width: 45px;
+    text-align: center;
+}
+
+.progress-bar-container {
+    position: relative;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 6px;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.lesson-progress .progress-fill {
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+.game-progress .progress-fill {
+    background: linear-gradient(90deg, #FF9800, #FFC107);
+    box-shadow: 0 2px 4px rgba(255, 152, 0, 0.3);
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);
+    background-size: 10px 10px;
+    animation: progressFillStripes 1s linear infinite;
+}
+
+@keyframes progressFillStripes {
+    0% { background-position: 0 0; }
+    100% { background-position: 10px 0; }
+}
+
+.session-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.session-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.stat-icon {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 8px;
+    min-width: 40px;
+}
+
+/* Completion Animation */
+.lesson-completed {
+    animation: completionPulse 2s ease-in-out;
+}
+
+@keyframes completionPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.completion-celebration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 20px;
+    animation: celebrationBounce 3s ease-in-out;
+    z-index: 10;
+}
+
+@keyframes celebrationBounce {
+    0%, 20%, 50%, 80%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    40% { transform: translate(-50%, -50%) translateY(-10px); }
+    60% { transform: translate(-50%, -50%) translateY(-5px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .progress-container {
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+    
+    .progress-label {
+        font-size: 13px;
+    }
+    
+    .progress-icon {
+        font-size: 16px;
+    }
+    
+    .session-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .session-stat {
+        flex-direction: row;
+        gap: 8px;
+    }
+    
+    .stat-icon {
+        margin-bottom: 0;
+        margin-right: 4px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .progress-container {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    .progress-percentage,
+    .stat-value {
+        background: rgba(255, 255, 255, 0.15);
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .progress-container {
+        background: #000;
+        border: 2px solid #fff;
+    }
+    
+    .progress-bar-container {
+        background: #333;
+        border: 1px solid #fff;
+    }
+    
+    .lesson-progress .progress-fill {
+        background: #0f0;
+    }
+    
+    .game-progress .progress-fill {
+        background: #ff0;
+    }
+}
+
