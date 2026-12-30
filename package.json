@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "react-scripts start",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test server/parent-auth.test.cjs",
+    "auth:server": "node server/parent-auth.cjs --development",
+    "auth:hash": "node server/hash-password.cjs"
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -26,5 +28,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "proxy": "http://127.0.0.1:3001"
 }

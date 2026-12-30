@@ -4,14 +4,7 @@
  */
 class ParentAuth {
     constructor() {
-        this.parentCredentials = {
-            username: 'Russell',
-            password: '870621345'
-        };
-        this.childCredentials = {
-            username: 'Ben',
-            password: null // No password required for child
-        };
+        // Parent credentials are verified by the server, never bundled here.
         this.currentUser = null;
         this.isParentAuthenticated = false;
         this.authCallbacks = [];
@@ -34,15 +27,10 @@ class ParentAuth {
                 <div class="auth-modal-content">
                     <div class="auth-header">
                         <h3>🔒 Parent Verification Required</h3>
-                        <p>Please enter parent credentials to continue</p>
+                        <p>Enter the parent password to continue</p>
                     </div>
                     
                     <div class="auth-form">
-                        <div class="auth-field">
-                            <label for="parentUsername">Parent Username:</label>
-                            <input type="text" id="parentUsername" placeholder="Enter parent username">
-                        </div>
-                        
                         <div class="auth-field">
                             <label for="parentPassword">Parent Password:</label>
                             <input type="password" id="parentPassword" placeholder="Enter parent password">
@@ -425,11 +413,10 @@ class ParentAuth {
         const modal = document.getElementById('parentAuthModal');
         if (modal) {
             modal.style.display = 'flex';
-            document.getElementById('parentUsername').focus();
+            document.getElementById('parentPassword')?.focus();
         }
         
         // Clear previous inputs
-        document.getElementById('parentUsername').value = '';
         document.getElementById('parentPassword').value = '';
         document.getElementById('authError').style.display = 'none';
     }
@@ -437,25 +424,46 @@ class ParentAuth {
     /**
      * Verify parent authentication
      */
-    verifyParentAuth() {
-        const username = document.getElementById('parentUsername').value.trim();
-        const password = document.getElementById('parentPassword').value;
-        
-        if (username === this.parentCredentials.username && 
-            password === this.parentCredentials.password) {
-            
+    async verifyParentAuth() {
+        const input = document.getElementById('parentPassword');
+        const password = input?.value || '';
+        if (input) input.value = '';
+        try {
+            const response = await fetch('/api/parent/login', {
+                method: 'POST', credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+            });
+            if (!response.ok || !(await response.json()).authenticated) {
+                this.showAuthError();
+                return;
+            }
             this.isParentAuthenticated = true;
+            clearTimeout(this.parentSessionTimer);
+            this.parentSessionTimer = setTimeout(() => {
+                this.isParentAuthenticated = false;
+            }, 300000);
             this.hideAuthModal();
             this.executeProtectedAction();
-            
-            // Set temporary authentication (expires after 5 minutes)
-            setTimeout(() => {
-                this.isParentAuthenticated = false;
-            }, 300000); // 5 minutes
-            
-        } else {
+        } catch {
+            this.isParentAuthenticated = false;
             this.showAuthError();
         }
+    }
+
+    executeProtectedAction() {
+        const action = this.currentAction;
+        const callback = this.currentCallback;
+        this.currentAction = null;
+        this.currentCallback = null;
+        if (typeof callback === 'function') { callback(); return; }
+        const actions = {
+            home: () => this.goToHome(),
+            pause: () => this.pauseLesson(),
+            quit: () => this.quitLesson(),
+            parentDashboard: () => this.showParentDashboard()
+        };
+        if (actions[action]) actions[action]();
     }
 
     /**
@@ -787,6 +795,7 @@ class ParentAuth {
      * Show parent dashboard
      */
     showParentDashboard() {
+        if (!this.isParentAuthenticated) { this.requestParentAuth('parentDashboard'); return; }
         // Hide other sections
         document.getElementById('childHub')?.style.setProperty('display', 'none');
         document.getElementById('gameContainer')?.style.setProperty('display', 'none');
@@ -963,6 +972,7 @@ class ParentAuth {
      * Export learning report
      */
     exportReport() {
+        if (!this.isParentAuthenticated) { this.requestParentAuth('export', () => this.exportReport()); return; }
         const lessonHistory = JSON.parse(localStorage.getItem('lessonHistory') || '[]');
         const reportData = {
             child: 'Ben',
@@ -991,6 +1001,7 @@ class ParentAuth {
      * Clear learning history
      */
     clearHistory() {
+        if (!this.isParentAuthenticated) { this.requestParentAuth('clear', () => this.clearHistory()); return; }
         if (confirm('Are you sure you want to clear all learning history? This cannot be undone.')) {
             localStorage.removeItem('lessonHistory');
             localStorage.removeItem('parentNotifications');
@@ -1029,16 +1040,20 @@ class ParentAuth {
      */
     loginUser(username, userType) {
         this.currentUser = { username, userType };
-        
-        if (userType === 'parent') {
-            this.isParentAuthenticated = true;
-        }
+        // Selecting a parent role is not authentication.
+        this.isParentAuthenticated = false;
+        clearTimeout(this.parentSessionTimer);
     }
 
     /**
      * Logout current user
      */
     logout() {
+        clearTimeout(this.parentSessionTimer);
+        fetch('/api/parent/logout', {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' }, body: '{}'
+        }).catch(() => {});
         this.currentUser = null;
         this.isParentAuthenticated = false;
     }
