@@ -2,7 +2,7 @@
 
 ## 🎉 SUCCESSFULLY RESTORED!
 
-**Live URL:** https://8086-i76ombazvcfzxe9tv5v9r-98b85498.manusvm.computer
+**Deployment:** Historical preview; verify the current deployment separately.
 
 ## ✅ WORKING COMPONENTS
 
@@ -22,7 +22,7 @@
 
 ### User Experience
 - ✅ **Ben's Login** - Username: "Ben", Select: "Child"
-- ✅ **Russell's Login** - Username: "Russell", Select: "Parent", Password: "870621345"
+- **Parent login:** Requires server-side configuration; no credentials are stored here.
 - ✅ **Game Categories** - Minecraft, Splatoon, Wild Kratts themes
 - ✅ **Learning Activities** - Vocabulary, spelling, reading, grammar games
 
